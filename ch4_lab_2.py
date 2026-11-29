@@ -2,7 +2,7 @@ from ch4_sq_string import SqString
 
 
 def main():
-    notice = SqString(input())
+    text = SqString(input())
 
     while True:
         try:
@@ -18,17 +18,17 @@ def main():
 
         try:
             if command == "INSERT":
-                index, fragment = parts[1].split(maxsplit=1)
-                notice.insert(int(index), SqString(fragment))
+                index, insert_string = parts[1].split(maxsplit=1)
+                text.insert(int(index), SqString(insert_string))
             elif command == "DELETE":
                 begin, end = map(int, parts[1].split())
-                notice.delete(begin, end)
+                text.delete(begin, end)
             elif command == "CONCAT":
-                notice.concat(SqString(parts[1]))
+                text.concat(SqString(parts[1]))
             elif command == "PRINT":
-                print(notice if notice.length() else "EMPTY")
+                print(text if text.length() else "EMPTY")
             elif command == "LEN":
-                print(notice.length())
+                print(text.length())
         except IndexError:
             print("ERROR")
 
