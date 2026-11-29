@@ -5,7 +5,5 @@ def main():
         first = SqString(input())
         second = SqString(input())
         print(first.compareTo(second))
-
-
 if __name__ == "__main__":
     main()

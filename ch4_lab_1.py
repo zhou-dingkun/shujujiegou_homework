@@ -1,9 +1,6 @@
 from ch4_sq_string import SqString
-
-
 def main():
     tracking_number = SqString(input())
-
     while True:
         try:
             line = input()
@@ -15,7 +12,6 @@ def main():
         command = parts[0]
         if command == "END":
             break
-
         try:
             if command == "LEN":
                 print(tracking_number.length())
@@ -26,7 +22,5 @@ def main():
                 print(tracking_number.subString(begin, end))
         except IndexError:
             print("ERROR")
-
-
 if __name__ == "__main__":
     main()

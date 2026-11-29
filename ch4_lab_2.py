@@ -1,9 +1,6 @@
 from ch4_sq_string import SqString
-
-
 def main():
     text = SqString(input())
-
     while True:
         try:
             line = input()
@@ -15,7 +12,6 @@ def main():
         command = parts[0]
         if command == "END":
             break
-
         try:
             if command == "INSERT":
                 index, insert_string = parts[1].split(maxsplit=1)
@@ -31,7 +27,5 @@ def main():
                 print(text.length())
         except IndexError:
             print("ERROR")
-
-
 if __name__ == "__main__":
     main()
