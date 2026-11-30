@@ -3,15 +3,12 @@ class SqQueue:
         self.queueElem = [None] * capacity
         self.front = 0
         self.rear = 0
-
     def offer(self, item):
-        # rear 始终指向下一个写入位置，已经使用的位置不再写入。
         if self.rear == len(self.queueElem):
             return False
         self.queueElem[self.rear] = item
         self.rear += 1
         return True
-
     def poll(self):
         if self.front == self.rear:
             return None
@@ -19,8 +16,6 @@ class SqQueue:
         self.queueElem[self.front] = None
         self.front += 1
         return item
-
-
 def main():
     tasks = SqQueue(3)
     while True:
@@ -37,7 +32,5 @@ def main():
         elif command == "PRINT":
             task = tasks.poll()
             print("EMPTY" if task is None else task)
-
-
 if __name__ == "__main__":
     main()
